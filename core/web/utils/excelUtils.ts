@@ -1,10 +1,9 @@
-import path from "path";
 import * as XLSX from "xlsx";
 
 export class ExcelUtils {
   // Driver script to read and write test data from excel to test script
 
-  public static readExcel(
+  public readExcel(
     filePath: string,
     sheetName: string,
   ): Record<string, unknown>[] {
@@ -16,12 +15,11 @@ export class ExcelUtils {
       throw new Error("Excel sheet name must not be empty");
     }
 
-    const resolvedPath = path.resolve(filePath);
-    const workbook = XLSX.readFile(resolvedPath);
+    const workbook = XLSX.readFile(filePath);
     const worksheet = workbook.Sheets[sheetName];
 
     if (!worksheet) {
-      throw new Error(`Sheet "${sheetName}" was not found in ${resolvedPath}`);
+      throw new Error(`Sheet "${sheetName}" was not found in ${filePath}`);
     }
 
     return XLSX.utils.sheet_to_json<Record<string, unknown>>(worksheet, {
