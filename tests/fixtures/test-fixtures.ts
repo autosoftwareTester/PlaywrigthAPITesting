@@ -6,25 +6,19 @@ import { logger, httpLogger } from "../../core/api/utils/logger";
 import { CommonUtils } from "../../core/api/utils/commonUtils";
 import { UserApi } from "../../core/api/base/userApi";
 import ApiContext from "../../core/api/utils/apiContext";
-import { RegisterApi } from "../../core/api/base/registerApi";
 import { BrowserFactory } from "../../core/web/base/BrowserFactory";
 
-// Step 1: Define the fixture type
-type WorkerFixture = {
+type TestFixtures = {
   loginPage: LoginPage;
   dashboardPage: DashboardPage;
-  apiFactory: APIFactory;
   userApi: UserApi;
-  registerApi: RegisterApi;
-  apiContext: ApiContext;
   logger: typeof logger;
   httpLogger: typeof httpLogger;
   commonUtils: CommonUtils;
   webTestFactory: BrowserFactory;
 };
 
-// Step 2: Define the fixture
-export const test = base.extend<WorkerFixture>({
+export const test = base.extend<TestFixtures>({
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await use(loginPage);
@@ -41,18 +35,18 @@ export const test = base.extend<WorkerFixture>({
     await use(httpLogger);
   },
   userApi: async ({}, use) => {
-    // setup API request context
     const request = await ApiContext.getAPIRequestInstance();
     expect(request).not.toBeNull();
 
     const apiFactory = new APIFactory();
     const userApi = await apiFactory.getApi<UserApi>("UserApi", request);
     logger.info(`User Api test suite: ${userApi}`);
-    await use(userApi);
-
-    // teardown logic for the fixture
-    await ApiContext.closeAPIRequestInstance();
-    logger.info(`User API tests suite finished.`);
+    try {
+      await use(userApi);
+    } finally {
+      await ApiContext.closeAPIRequestInstance();
+      logger.info(`User API tests suite finished.`);
+    }
   },
 
   commonUtils: async ({}, use) => {
@@ -63,7 +57,8 @@ export const test = base.extend<WorkerFixture>({
     logger.info(`CommonUtils tests suite finished.`);
   },
   webTestFactory: async ({ page }, use) => {
-    //const page = await new BrowserFactory();
+    void page;
+    logger.info(`Factory Instance created and to be used with the classes`);
     await use(new BrowserFactory());
   },
 });

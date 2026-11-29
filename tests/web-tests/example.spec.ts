@@ -13,15 +13,19 @@ test.describe("Run All Test ", () => {
     );
   });
 
-  test("get started link", { tag: ["@smoke", "@sanity"] }, async ({ page }) => {
-    await page.goto(url);
+  test(
+    "get started link",
+    { tag: ["@smoke", "@sanity"] },
+    async ({ page }) => {
+      await page.goto(url);
 
-    // Click the get started link.
-    await page.getByRole("link", { name: "Get started" }).click();
+      // Click the get started link.
+      await page.getByRole("link", { name: "Get started" }).click();
 
-    // Expects page to have a heading with the name of Installation.
-    await expect(
-      page.getByRole("heading", { name: "Installation" }),
-    ).toBeVisible();
-  });
+      // Expects page to have a heading with the name of Installation.
+      await expect(
+        page.getByRole("heading", { name: "Installation" }),
+      ).toBeVisible();
+    },
+  );
 });
