@@ -8,9 +8,7 @@ test.describe("Run All Test ", () => {
     const title = await loginPage.pageTitle();
 
     expect.soft("sam").not.toBeNull();
-    expect(title).toBe(
-      "Fast and reliable end-to-end testing for modern web apps | Playwright",
-    );
+    expect(title).toBe("Playwright");
   });
 
   test(

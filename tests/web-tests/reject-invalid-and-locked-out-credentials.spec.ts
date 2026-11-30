@@ -7,7 +7,11 @@ test.describe('Authentication', () => {
   test('Reject invalid and locked-out credentials', async ({ page }) => {
     // 1. Start from a fresh browser context and navigate to https://www.saucedemo.com/.
     await page.goto('https://www.saucedemo.com/');
+    await expect(page).toHaveTitle('Swag Labs');
     await expect(page.getByRole('textbox', { name: 'Username' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Password' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+    await expect(page.locator('[data-test="error"]')).not.toBeVisible();
 
     // 2. Enter invalid_user and wrong_password, then activate Login.
     await page.locator('[data-test="username"]').fill('invalid_user');
@@ -28,5 +32,6 @@ test.describe('Authentication', () => {
     await page.locator('[data-test="password"]').fill('');
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.locator('[data-test="error"]')).toContainText('Username is required');
+    await expect(page.getByRole('heading', { name: 'Products' })).not.toBeVisible();
   });
 });
