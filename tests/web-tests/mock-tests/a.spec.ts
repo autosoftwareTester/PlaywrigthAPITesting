@@ -8,7 +8,7 @@ test.describe("Validate Login", async () => {
     "loginDetails",
   );
 
-  test.only("Validate Succesfull Login", async ({ page }) => {
+  test("Validate Succesfull Login", async ({ page }) => {
       const data = dataList[0];
       if (data.run !== "no") {
         await page.goto("https://www.saucedemo.com/");
@@ -44,14 +44,22 @@ test.describe("Validate Login", async () => {
         await page.getByLabel("Password").fill(`${cell.password}`);
         await page.getByRole("button", { name: "Login" }).click();
 
-        await page
-          .locator("xpath=(//div[@class='inventory_list'])")
-          .filter({
-            hasText: "Sauce Labs Bike Light",
-          })
-          .getByRole("button", { name: "Add to cart" })
-          .nth(0)
-          .click();
+        if (cell.username === "locked_out_user") {
+          await expect(page.locator('[data-test="error"]')).toContainText("locked out");
+          continue;
+        }
+
+        await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+        if (cell.username === "standard_user") {
+          await page
+            .locator("xpath=(//div[@class='inventory_list'])")
+            .filter({
+              hasText: "Sauce Labs Bike Light",
+            })
+            .getByRole("button", { name: "Add to cart" })
+            .nth(0)
+            .click();
+        }
       }
     }
   });
@@ -71,14 +79,22 @@ test.describe("Validate Login", async () => {
         await page.getByLabel("Password").fill(`${cell.password}`);
         await page.getByRole("button", { name: "Login" }).click();
 
-        await page
-          .locator("xpath=(//div[@class='inventory_list'])")
-          .filter({
-            hasText: "Sauce Labs Bike Light",
-          })
-          .getByRole("button", { name: "Add to cart" })
-          .nth(0)
-          .click();
+        if (cell.username === "locked_out_user") {
+          await expect(page.locator('[data-test="error"]')).toContainText("locked out");
+          continue;
+        }
+
+        await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+        if (cell.username === "standard_user") {
+          await page
+            .locator("xpath=(//div[@class='inventory_list'])")
+            .filter({
+              hasText: "Sauce Labs Bike Light",
+            })
+            .getByRole("button", { name: "Add to cart" })
+            .nth(0)
+            .click();
+        }
       }
     }
   });
