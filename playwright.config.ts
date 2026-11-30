@@ -14,6 +14,7 @@ const config: PlaywrightTestConfig = {
       Authorization: "Bearer <token>",
     },
     trace: "on-first-retry",
+    video: "on"
   },
   projects: [
     {
