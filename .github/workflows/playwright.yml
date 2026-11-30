@@ -6,16 +6,6 @@ on:
     branches: [main, master, test/feature]
   schedule:
     - cron: "0 3 * * *"
-  workflow_dispatch:
-    inputs:
-      browser:
-        type: choice
-        description: Which browser do you want to test on?
-        required: true
-        options:
-          - firefox
-          - chromium
-          - webkit
 jobs:
   test:
     timeout-minutes: 60
