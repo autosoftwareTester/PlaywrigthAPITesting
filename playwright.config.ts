@@ -1,11 +1,15 @@
 import { defineConfig, devices, PlaywrightTestConfig } from "@playwright/test";
 import { getEnvironment } from "./core/api/config/environments";
+import "dotenv/config";
 
 const config: PlaywrightTestConfig = {
   testDir: "./tests",
   timeout: getEnvironment().timeouts,
   reporter: "html",
-  retries: 2,
+  workers: process.env.CI ? 4 : 2,
+  forbidOnly: !!process.env.CI,
+  fullyParallel: false,
+  retries: process.env.CI ? 2 : getEnvironment().retries,
   use: {
     baseURL: getEnvironment().baseUrl,
     extraHTTPHeaders: {
@@ -14,7 +18,7 @@ const config: PlaywrightTestConfig = {
       Authorization: "Bearer <token>",
     },
     trace: "on-first-retry",
-    video: "on"
+    video: "on" 
   },
   projects: [
     {
@@ -26,7 +30,7 @@ const config: PlaywrightTestConfig = {
 };
 export default config;
 
-// export defau lt defineConfig({
+// export default defineConfig({
 //   testDir: "./tests",
 //   timeout: getEnvironment().timeouts,
 //   /* Run tests in files in parallel */
