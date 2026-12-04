@@ -4,7 +4,7 @@ import { ExcelUtils } from "../../../core/web/utils/excelUtils";
 test.describe("Validate Login", async () => {
   const exelUtil = new ExcelUtils();
   const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-    "tests/test-data/loginData.xlsx",
+    "test-data/loginData.xlsx",
     "loginDetails",
   );
 
@@ -35,7 +35,7 @@ test.describe("Validate Login", async () => {
   test("Validate Successfull Login", async ({ page }) => {
     const exelUtil = new ExcelUtils();
     const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-      "tests/test-data/loginData.xlsx",
+      "test-data/loginData.xlsx",
       "loginDetails",
     );
 
@@ -51,7 +51,7 @@ test.describe("Validate Login", async () => {
           continue;
         }
 
-        await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+        await expect(page.locator('[data-test="title"]')).toHaveText("Products");
         if (cell.username === "standard_user") {
           await page
             .locator("xpath=(//div[@class='inventory_list'])")
@@ -70,7 +70,7 @@ test.describe("Validate Login", async () => {
   test("Validate Succesfull Login", async ({ page }) => {
     const exelUtil = new ExcelUtils();
     const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-      "tests/test-data/loginData.xlsx",
+      "test-data/loginData.xlsx",
       "loginDetails",
     );
 
@@ -86,7 +86,7 @@ test.describe("Validate Login", async () => {
           continue;
         }
 
-        await expect(page.getByRole("heading", { name: "Products" })).toBeVisible();
+        await expect(page.locator('[data-test="title"]')).toHaveText("Products");
         if (cell.username === "standard_user") {
           await page
             .locator("xpath=(//div[@class='inventory_list'])")

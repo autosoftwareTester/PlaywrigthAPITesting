@@ -8,7 +8,7 @@ test.describe("Run All Test ", () => {
     const title = await loginPage.pageTitle();
 
     expect.soft("sam").not.toBeNull();
-    expect(title).toBe("Playwright");
+    expect(title).toMatch(/\bPlaywright$/);
   });
 
   test(

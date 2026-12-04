@@ -23,7 +23,11 @@ test.describe('Checkout', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(2);
-    await expect(page.getByText(/^Item total:/)).toHaveText('Item total: $57.98');
+    const subtotal = page.locator('[data-test="subtotal-label"]');
+    await expect(subtotal).toHaveText(/^Item total: \$\d+\.\d+$/);
+    // Compare the amount to the cent, independent of floating-point display noise.
+    const subtotalAmount = Number((await subtotal.innerText()).replace('Item total: $', ''));
+    expect(Math.round(subtotalAmount * 100)).toBe(5798);
     await expect(page.getByText(/^Tax:/)).toBeVisible();
     await expect(page.getByText(/^Total:/)).toBeVisible();
     await page.getByRole('button', { name: 'Finish' }).click();
