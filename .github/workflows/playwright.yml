@@ -1,11 +1,11 @@
-name: Playwright Tests
+name: Playwright Build and Tests
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master, test/feature]
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0  6 * * *"
 jobs:
   test:
     timeout-minutes: 60

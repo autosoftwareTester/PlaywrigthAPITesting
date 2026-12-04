@@ -21,16 +21,7 @@ export class ExcelUtils {
     try {
       workbook = XLSX.readFile(normalizedFilePath);
     } catch (error) {
-      const errorCode =
-        typeof error === "object" && error !== null && "code" in error
-          ? error.code
-          : undefined;
-
-      if (errorCode === "ENOENT") {
-        throw new Error(`Excel file was not found: ${normalizedFilePath}`);
-      }
-
-      throw error;
+      throw new Error(`Failed to read Excel file at ${normalizedFilePath}: ${error}`);
     }
 
     if (!workbook.SheetNames.length)
