@@ -4,7 +4,7 @@ import { ExcelUtils } from "../../../core/web/utils/excelUtils";
 test.describe("Validate Login", async () => {
   const exelUtil = new ExcelUtils();
   const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-    "./test-data/loginData.xlsx",
+    "tests/test-data/loginData.xlsx",
     "loginDetails",
   );
 
@@ -19,6 +19,8 @@ test.describe("Validate Login", async () => {
         console.log(`${data.run}`);
         console.log(`${data.actual}`);
         expect.soft(`${data.actual}`).toBe("pass");
+
+        
         await page
           .locator("xpath=(//div[@class='inventory_list'])")
           .filter({
@@ -33,7 +35,7 @@ test.describe("Validate Login", async () => {
   test("Validate Successfull Login", async ({ page }) => {
     const exelUtil = new ExcelUtils();
     const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-      "./test-data/loginData.xlsx",
+      "tests/test-data/loginData.xlsx",
       "loginDetails",
     );
 
@@ -68,7 +70,7 @@ test.describe("Validate Login", async () => {
   test("Validate Succesfull Login", async ({ page }) => {
     const exelUtil = new ExcelUtils();
     const dataList: Record<string, unknown>[] = exelUtil.readExcel(
-      "./test-data/loginData.xlsx",
+      "tests/test-data/loginData.xlsx",
       "loginDetails",
     );
 

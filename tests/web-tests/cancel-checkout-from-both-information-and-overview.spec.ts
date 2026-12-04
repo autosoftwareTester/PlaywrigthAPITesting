@@ -3,9 +3,8 @@
 
 import { test, expect } from '@playwright/test';
 
-test.describe('Checkout', () => {
-  test('Cancel checkout from both information and overview steps', async ({ page }) => {
-    // 1. Login, add one item, open the cart, and enter checkout.
+test.describe('Checkout', async () => {
+  test('@regression Cancel checkout from both information and overview steps', async ({ page }) => {
     await page.goto('https://www.saucedemo.com/');
     await page.locator('[data-test="username"]').fill('standard_user');
     await page.locator('[data-test="password"]').fill('secret_sauce');
