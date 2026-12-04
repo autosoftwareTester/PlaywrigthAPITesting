@@ -8,7 +8,7 @@ test.describe("@sprint1 Login Test", () => {
   // Arrange, Act, Assert pattern
   const testData = new ExcelUtils();
   const standardUserData = testData.readExcel(
-    "tests\\test-data\\loginData.xlsx",
+    "test-data/loginData.xlsx",
     "loginDetails",
   );
 
