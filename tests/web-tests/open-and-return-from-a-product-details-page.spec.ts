@@ -10,9 +10,11 @@ test.describe('Inventory', () => {
     await page.locator('[data-test="username"]').fill('standard_user');
     await page.locator('[data-test="password"]').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();
-    await page.getByRole('button', { name: 'View details for Sauce Labs Backpack' }).first().click();
+    await page.locator('[data-test="inventory-item-name"]').filter({ hasText: /^Sauce Labs Backpack$/ }).click();
 
+    await expect(page).toHaveURL(/\/inventory-item\.html\?id=\d+$/);
     await expect(page.getByText('Sauce Labs Backpack', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Back to products' })).toBeVisible();
     await expect(page.locator('[data-test="inventory-item-desc"]')).toBeVisible();
     await expect(page.locator('[data-test="inventory-item-price"]')).toHaveText('$29.99');
     await expect(page.locator('[data-test="add-to-cart"]')).toBeVisible();

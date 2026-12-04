@@ -21,7 +21,7 @@ test.describe("@sprint1 Login Test", () => {
   }
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
+    await page.goto("https://www.saucedemo.com/", { waitUntil: "domcontentloaded" });
     await page.getByPlaceholder("Username").fill(username);
     await page.getByPlaceholder("Password").fill(password);
 
@@ -86,6 +86,7 @@ test.describe("@sprint1 Login Test", () => {
     );
 
     await page.locator('[data-test="shopping-cart-link"]').click();
-    await expect(page.getByText("Description")).toBeVisible(); 
+    await expect(page).toHaveURL(/\/cart\.html$/);
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
   });
 });

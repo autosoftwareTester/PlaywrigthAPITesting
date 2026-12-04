@@ -5,7 +5,7 @@ import "dotenv/config";
 const config: PlaywrightTestConfig = {
   globalTimeout: 60 * 60 * 1000,
   testDir: "./tests",
-  timeout: getEnvironment().timeouts,
+  timeout: process.env.CI ? 30_000 : getEnvironment().timeouts,
   reporter: "html",
   workers: process.env.CI ? 4 : 2,
   forbidOnly: !!process.env.CI,
