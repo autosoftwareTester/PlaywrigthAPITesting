@@ -28,9 +28,28 @@ const config: PlaywrightTestConfig = {
       retries: getEnvironment().retries,
     },
     {
+      name: 'setup',
+      testMatch: "**/*.setup.ts",
+      retries: getEnvironment().retries,
+    },
+    {
       name: "web-tests",
       testMatch: "**/*.spec.ts",
       retries: getEnvironment().retries,
+    },
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+    },
+
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
     },
   ],
 };
