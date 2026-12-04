@@ -1,8 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test.describe('Test group', () => {
-  test('seed', async ({ page }) => {
-    await page.goto("")
-    // generate code here.
-  });
+test("SauceDemo planning seed", async ({ page }) => {
+  await page.goto(process.env.SAUCEDEMO_BASE_URL || "https://www.saucedemo.com");
+  await expect(page).toHaveTitle("Swag Labs");
 });

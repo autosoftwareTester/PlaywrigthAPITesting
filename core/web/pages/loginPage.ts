@@ -1,5 +1,4 @@
 import { Page, Locator } from "@playwright/test";
-import { CommonUtils } from "../../api/utils/commonUtils";
 
 export class LoginPage {
   readonly page: Page;
@@ -8,7 +7,7 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.usernameInput = this.page.locator("#username");
+    this.usernameInput = this.page.locator('[data-test="username"]');
     this.passwordInput = this.page.locator("#password");
   }
 
@@ -20,9 +19,13 @@ export class LoginPage {
     return this.page.title();
   }
 
+  public async loginAsStandardUser(): Promise<void> {
+    await this.login("standard_user", "secret_sauce");
+  }
+
   public async login(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    await this.page.click("#loginButton");
+    await this.page.getByRole("button", { name: "Login" }).click();
   }
 }

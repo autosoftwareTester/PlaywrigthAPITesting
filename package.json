@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test",
-    "test:dev": "TEST_ENV=dev npx playwright test",
-    "test:staging": "TEST_ENV=staging npx playwright test",
-    "test:api:user": "npx playwright test tests/api-tests/userApiTest.spec.ts"
+    "test": "playwright test --project=chromium --project=firefox --project=webkit --project=api-tests",
+    "test:web": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api-tests",
+    "test:api:user": "npm run test:api -- users.spec.ts",
+    "test:examples": "playwright test --project=examples"
   },
   "keywords": [],
   "author": "king",

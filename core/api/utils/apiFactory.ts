@@ -1,6 +1,6 @@
 import { APIRequestContext } from "@playwright/test";
-import { UserApi } from "../base/userApi";
-import { RegisterApi } from "../base/registerApi";
+import { UserApi } from "../clients/userApi";
+import { RegisterApi } from "../clients/registerApi";
 import { IApiFactory } from "./IApiFactory";
 
 // Factory Design Pattern

@@ -17,7 +17,6 @@ abstract class BaseApi {
     logger.info(`Sending ${HTTPMethod.GET.toString()} request to ${endpoint}`);
     const response = await this.request.get(endpoint, {
       maxRetries: 2,
-      ignoreHTTPSErrors: true,
     });
     await this.logResponseStatus(response, HTTPMethod.GET.toString(), endpoint);
     return response;
@@ -27,8 +26,7 @@ abstract class BaseApi {
     endpoint: string,
     body: Record<string, unknown>,
   ): Promise<APIResponse> {
-    logger.info(`Sending ${HTTPMethod.POST.toString()} request to ${endpoint}
-    with ${JSON.stringify(body)}`);
+    logger.info(`Sending ${HTTPMethod.POST.toString()} request to ${endpoint}`);
     const response = await this.request.post(endpoint, {
       data: body,
     });
@@ -40,8 +38,7 @@ abstract class BaseApi {
     endpoint: string,
     body: Record<string, unknown>,
   ): Promise<APIResponse> {
-    logger.info(`Sending ${HTTPMethod.PUT.toString()} request to ${endpoint} 
-    with ${JSON.stringify(body)}`);
+    logger.info(`Sending ${HTTPMethod.PUT.toString()} request to ${endpoint}`);
     const response = await this.request.put(endpoint, {
       data: body,
     });
@@ -72,17 +69,17 @@ abstract class BaseApi {
             ${response.status()} - ${response.statusText()}`);
     } else {
       logger.error(
-        `Response ERROR ${method} ${endpoint}: ${await response.text()}`,
+        `Response ERROR ${method} ${endpoint}: ${response.status()} - ${response.statusText()}`,
       );
     }
   }
 }
 
 enum HTTPMethod {
-  GET,
-  POST,
-  PUT,
-  DELETE,
+  GET = "GET",
+  POST = "POST",
+  PUT = "PUT",
+  DELETE = "DELETE",
 }
 
 export default BaseApi;

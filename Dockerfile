@@ -1,12 +1,10 @@
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
 
 WORKDIR /app
 
 COPY package*.json ./
-
-RUN npm install
-RUN npx playwright install --with-deps
+RUN npm ci
 
 COPY . .
 
-CMD ["npx", "playwright", "test"]
+CMD ["npm", "test"]

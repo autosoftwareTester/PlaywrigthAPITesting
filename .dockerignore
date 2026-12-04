@@ -1,0 +1,8 @@
+
+node_modules
+.git
+.env
+secrets.md
+test-results
+playwright-report
+.playwright-mcp
