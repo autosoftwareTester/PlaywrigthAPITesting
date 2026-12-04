@@ -9,7 +9,7 @@ const config: PlaywrightTestConfig = {
   workers: process.env.CI ? 4 : 2,
   forbidOnly: !!process.env.CI,
   fullyParallel: false,
-  retries: process.env.CI ? 2 : getEnvironment().retries,
+  retries: process.env.CI ? 2 : 0,
   use: {
     baseURL: getEnvironment().baseUrl,
     extraHTTPHeaders: {
@@ -23,6 +23,11 @@ const config: PlaywrightTestConfig = {
   projects: [
     {
       name: "api-tests",
+      testMatch: "**/*.spec.ts",
+      retries: getEnvironment().retries,
+    },
+    {
+      name: "web-tests",
       testMatch: "**/*.spec.ts",
       retries: getEnvironment().retries,
     },
