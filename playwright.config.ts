@@ -3,6 +3,7 @@ import { getEnvironment } from "./core/api/config/environments";
 import "dotenv/config";
 
 const config: PlaywrightTestConfig = {
+  globalTimeout: 60 * 60 * 1000,
   testDir: "./tests",
   timeout: getEnvironment().timeouts,
   reporter: "html",
@@ -18,7 +19,7 @@ const config: PlaywrightTestConfig = {
       Authorization: "Bearer <token>",
     },
     trace: "on-first-retry",
-    video: "on" 
+    video: "on",
   },
   projects: [
     {
